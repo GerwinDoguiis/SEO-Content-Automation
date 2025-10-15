@@ -1,0 +1,2464 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        896,
+        368
+      ],
+      "id": "e1a26fac-0c2a-47ca-a5d7-d27371af180e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://webhook.site/d02b54f0-ae0b-4b19-96ea-8ff4d6dcb212",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "payload",
+              "value": "={{ $json.webflow_payload }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3072,
+        592
+      ],
+      "id": "c4eb2655-5f36-48ca-af66-a567cdb8e404",
+      "name": "Send Webflow Payload (Mock)"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2560,
+        592
+      ],
+      "id": "10414865-6f59-4156-9e5b-b06c94564cc0",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "jsCode": "{\n  \"collection_id\": \"YOUR_COLLECTION_ID\",\n  \"fields\": {\n    \"name\": $json.keyword,\n    \"slug\": ($json.keyword || '').toLowerCase().replace(/\\s+/g, \"-\"),\n    \"rich-text\": $json.generated_html,\n    \"main-image\": $json.image1,\n    \"secondary-image\": $json.image2,\n    \"third-image\": $json.image3,\n    \"meta-title\": $json.meta_title,\n    \"meta-description\": $json.meta_description,\n    \"alt-text\": `Image for ${$json.keyword}`,\n    \"_archived\": false,\n    \"_draft\": false\n  }\n}\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2816,
+        592
+      ],
+      "id": "e7f96513-2206-4fa7-986f-7d6c8a9470bb",
+      "name": "webflow_payload"
+    },
+    {
+      "parameters": {
+        "content": "## Get Data from Google Sheets",
+        "height": 800,
+        "width": 256,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        208
+      ],
+      "id": "073056b5-9eab-4201-b86c-66ec81277275",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Standardize the output\nThese nodes are used to standardize the JSON output from Google sheets as the data received is messy",
+        "height": 800,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        208
+      ],
+      "id": "f70364c8-48ec-417d-a715-63ee06e53b86",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Input the data into Airtable\n",
+        "height": 800,
+        "width": 256,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        208
+      ],
+      "id": "0d9e63cc-4140-4de8-b388-ef635f948463",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "model": "gpt-image-1",
+        "prompt": "=Create 3 images per service using the keywords.\nService {{ $json.fields[\"Page Name\"] }}:\n{{ $json.fields.Keyword }}\nMake sure to return the image URLs",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        2320,
+        720
+      ],
+      "id": "e76d93fb-cc12-4f25-9311-9cee574bf7e9",
+      "name": "Generate Service Images",
+      "credentials": {
+        "openAiApi": {
+          "id": "zVTnDVSVRsy1ZQ86",
+          "name": "OpenAi account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q",
+          "mode": "list",
+          "cachedResultName": "Copy of N8n - Consolidation File",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1527224734,
+          "mode": "list",
+          "cachedResultName": "Input Your Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q/edit#gid=1527224734"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1136,
+        368
+      ],
+      "id": "6df80e8b-b8d3-4838-88f8-c3035855799f",
+      "name": "Get Input Tab (Column B)1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OQ3TaY5ovWiKYldF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q",
+          "mode": "list",
+          "cachedResultName": "Copy of N8n - Consolidation File",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1635511932,
+          "mode": "list",
+          "cachedResultName": "Main Pages KWs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q/edit#gid=1635511932"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1136,
+        592
+      ],
+      "id": "3861d781-7a40-4f49-ad70-d073dd39e299",
+      "name": "Get Mainpage Keyword1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OQ3TaY5ovWiKYldF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q",
+          "mode": "list",
+          "cachedResultName": "Copy of N8n - Consolidation File",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 633254416,
+          "mode": "list",
+          "cachedResultName": "Service Pages KWs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/163xYmPt5YIl5C_GqM0fC9-kEgngo8VbvmOvN4RuiT6Q/edit#gid=633254416"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1136,
+        832
+      ],
+      "id": "7eb40a13-2cff-42af-9258-aef53305df4c",
+      "name": "Get Service keyword1",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OQ3TaY5ovWiKYldF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// @ts-nocheck\nconst out = [];\nlet currentPageName = null;\n\nfor (const item of items) {\n  const pageName = (item.json[\"Keyword Research and Mapping\"] || \"\").trim();\n  const keyword = (item.json.col_2 || \"\").trim();\n\n  if (pageName === \"Page Name\" || pageName.startsWith(\"Primary Location\") || (!pageName && !keyword)) {\n    continue;\n  }\n  \n  if (pageName) {\n    currentPageName = pageName;\n  }\n\n  if (keyword && currentPageName) {\n    out.push({\n      json: {\n        page_name: currentPageName,\n        keyword: keyword,\n        type: (item.json.col_3 || \"\").trim(),\n        intent: (item.json.col_4 || \"\").trim(),\n        search_volume: Number(item.json.col_5) || null,\n        difficulty: Number(item.json.col_6) || null,\n        url: (item.json.col_7 || \"\").trim(),\n        notes: (item.json.col_8 || \"\").trim(),\n        description: (item.json.col_9 || \"\").trim()\n      }\n    });\n  }\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        592
+      ],
+      "id": "79f80acf-d732-4423-a220-d8f90151c76a",
+      "name": "Standardize JSON Main Page KW1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// @ts-nocheck\nconst out = [];\nlet currentPageName = null;\n\nfor (const item of items) {\n  const pageName = (item.json[\"Keyword Research and Mapping\"] || \"\").trim();\n  const keyword = (item.json.col_2 || \"\").trim();\n  \n  // skip headers/empty\n  if (pageName === \"Page Name\" || pageName.startsWith(\"Primary Location\") || (!pageName && !keyword)) {\n    continue;\n  }\n  \n  // new section: page name present\n  if (pageName) {\n    currentPageName = pageName;\n  }\n  \n  // keyword row (belongs to current page) - create one item per keyword\n  if (keyword && currentPageName) {\n    out.push({\n      json: {\n        page_name: currentPageName,\n        keyword: keyword,\n        type: (item.json.col_3 || \"\").trim(),\n        intent: (item.json.col_4 || \"\").trim(),\n        search_volume: Number(item.json.col_5) || null,\n        difficulty: Number(item.json.col_6) || null,\n        url: (item.json.col_7 || \"\").trim(),\n        notes: (item.json.col_8 || \"\").trim(),\n        description: (item.json.col_9 || \"\").trim()\n      }\n    });\n  }\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        832
+      ],
+      "id": "fe2931af-a3df-466a-947c-f3e21b6fc56f",
+      "name": "Standardize JSON Service Page KW1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const client = {};\n\n// Loop through each row\nfor (const item of items) {\n  const question = (item.json[' '] || '').trim();   \n  const answer = (item.json.col_2 || '').trim();  \n\n  if (!question || !answer) continue;\n\n  //Cleans the data\n  let key = question.toLowerCase()\n    .replace(/[^a-z0-9]+/g, '_')    \n    .replace(/^_+|_+$/g, '');      \n  client[key] = answer;\n}\n\n\nlet clientId = client.msp_name \n  ? client.msp_name.toLowerCase().replace(/\\s+/g,'-') \n  : `client-${Math.floor(Math.random()*100000)}`;\n\nreturn [\n  {\n    json: {\n      ...client,\n      n8n_client_id: clientId\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        368
+      ],
+      "id": "e6b65e72-012e-49a7-9fed-0d968ce93043",
+      "name": "Standardize JSON Client Data1"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appXxRy0DKlUJVL6S",
+          "mode": "list",
+          "cachedResultName": "Consolidation File Airtable",
+          "cachedResultUrl": "https://airtable.com/appXxRy0DKlUJVL6S"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblvu2ReVOs7POYIQ",
+          "mode": "list",
+          "cachedResultName": "Main Page KWs",
+          "cachedResultUrl": "https://airtable.com/appXxRy0DKlUJVL6S/tblvu2ReVOs7POYIQ"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Page Name": "={{ $json.page_name }}",
+            "Keyword": "={{ $json.keyword }}",
+            "Type": "={{ $json.type }}",
+            "Intent": "={{ $json.intent }}",
+            "Difficulty": "={{ $json.difficulty }}",
+            "URL": "={{ $json.url }}",
+            "Notes": "={{ $json.notes }}",
+            "Description": "={{ $json.description }}",
+            "Search Volume": "={{ $json.search_volume }}",
+            "Client ID": "={{ [$('Create or update Client Data1').last().json.id] }}"
+          },
+          "matchingColumns": [
+            "n8n_client_id",
+            "Keyword"
+          ],
+          "schema": [
+            {
+              "id": "Page Name",
+              "displayName": "Page Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Location",
+                  "value": "Location"
+                },
+                {
+                  "name": "Brand",
+                  "value": "Brand"
+                },
+                {
+                  "name": "Long Tail",
+                  "value": "Long Tail"
+                },
+                {
+                  "name": "Short Tail",
+                  "value": "Short Tail"
+                },
+                {
+                  "name": "Map Pack",
+                  "value": "Map Pack"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Intent",
+              "displayName": "Intent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Search Volume",
+              "displayName": "Search Volume",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Difficulty",
+              "displayName": "Difficulty",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Client Name (from Client Name)",
+              "displayName": "Client Name (from Client Name)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Client ID",
+              "displayName": "Client ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1776,
+        592
+      ],
+      "id": "c9e0497a-ac26-4264-821e-dbc3a3abcf6b",
+      "name": "Create a Main Page KW1",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "xV4y2iz2ZpNCM2TQ",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appXxRy0DKlUJVL6S",
+          "mode": "list",
+          "cachedResultName": "Consolidation File Airtable",
+          "cachedResultUrl": "https://airtable.com/appXxRy0DKlUJVL6S"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblE3VaL3dch51xea",
+          "mode": "list",
+          "cachedResultName": "All-in-One SEO",
+          "cachedResultUrl": "https://airtable.com/appXxRy0DKlUJVL6S/tblE3VaL3dch51xea"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Page Name": "={{ $json.page_name }}",
+            "Keyword": "={{ $json.keyword }}",
+            "Type": "={{ $json.type }}",
+            "Intent": "={{ $json.intent }}",
+            "Search Volume": "={{ $json.search_volume }}",
+            "Keyword Difficulty": "={{ $json.difficulty }}",
+            "URL": "={{ $json.url }}",
+            "Description": "={{ $json.description }}",
+            "Keyword Types": "={{ $json.notes }}",
+            "Client ID": "={{ [$('Create or update Client Data1').last().json.id] }}"
+          },
+          "matchingColumns": [
+            "Keyword",
+            "Client ID"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Page Name",
+              "displayName": "Page Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Location",
+                  "value": "Location"
+                },
+                {
+                  "name": "Brand",
+                  "value": "Brand"
+                },
+                {
+                  "name": "Long Tail",
+                  "value": "Long Tail"
+                },
+                {
+                  "name": "Short Tail",
+                  "value": "Short Tail"
+                },
+                {
+                  "name": "Map Pack",
+                  "value": "Map Pack"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Intent",
+              "displayName": "Intent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Search Volume",
+              "displayName": "Search Volume",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Keyword Difficulty",
+              "displayName": "Keyword Difficulty",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Keyword Types",
+              "displayName": "Keyword Types",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Client Name",
+              "displayName": "Client Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Client Name (from Client ID)",
+              "displayName": "Client Name (from Client ID)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Client ID",
+              "displayName": "Client ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1776,
+        832
+      ],
+      "id": "22f714d2-029b-4a47-a824-ae9c32203d43",
+      "name": "Create a Service KW1",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "xV4y2iz2ZpNCM2TQ",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "S3p7X7v4Shmx3c3O",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/S3p7X7v4Shmx3c3O",
+          "cachedResultName": "Generate Homepage Content"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        2320,
+        464
+      ],
+      "id": "405354cd-4676-44a7-956b-de9100424109",
+      "name": "Call 'Generate Homepage Content'1",
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2096,
+        464
+      ],
+      "id": "1d518ecb-3c78-4a9c-ac0f-c493c4645f43",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appXxRy0DKlUJVL6S",
+          "mode": "list",
+          "cachedResultName": "Consolidation File Airtable",
+          "cachedResultUrl": "https://airtable.com/appXxRy0DKlUJVL6S"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblUn3pXe1lvr7vC4",
+          "mode": "list",
+          "cachedResultName": "Client",
+          "cachedResultUrl": "https://airtable.com/appXxRy0DKlUJVL6S/tblUn3pXe1lvr7vC4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Client Name": "={{ $json.msp_name }}",
+            "Email Address": "={{ $json.email_address }}",
+            "Phone Number": "={{ $json.phone_number }}",
+            "Busness Address": "={{ $json.business_address }}",
+            "Shipping Address": "={{ $json.your_shipping_address_so_we_can_send_you_a_welcome_box }}",
+            "Website": "={{ $json.what_is_the_url_you_would_like_to_go_live_with }}",
+            "Date Founded": "={{ $json.year_founded }}",
+            "Impressive metric nr. 1": "={{ $json.impressive_metric_nr_1 }}",
+            "Impressive metric nr. 2": "={{ $json.impressive_metric_nr_2 }}",
+            "Impressive metric nr. 3": "={{ $json.impressive_metric_nr_3 }}",
+            "Impressive metric nr. 4": "={{ $json.impressive_metric_nr_4 }}",
+            "Most Profitable Industries (and Why)": "={{ $json.which_industries_are_most_profitable_for_your_msp_and_why }}",
+            "MSP Archetype Identity": "={{ $json.which_archetype_best_represents_your_msp_s_identity_and_approach }}",
+            "Businesses in Local Area": "={{ $json.what_kind_of_businesses_are_primarily_in_your_area_10_miles_16_kilometer_radius }}",
+            "Target Industries to Attract": "={{ $json.what_kind_of_businesses_are_you_looking_to_attract_industries }}",
+            "Target Business Size (Users)": "={{ $json.what_is_the_size_of_those_businesses_in_users }}",
+            "Key Local Regions for Website": "={{ $json.which_local_regions_that_you_serve_do_you_want_to_emphasize_on_your_website }}",
+            "Top Services Clients Want": "={{ $json.what_are_they_mostly_interested_in_buying }}",
+            "Client Praises vs Competitors": "={{ $json.what_do_clients_praise_about_your_services_that_competitors_often_fall_short_on }}",
+            "Main Reason to Switch MSPs": "={{ $json.what_would_make_your_target_market_want_to_switch_msps_or_find_their_first_one }}",
+            "Prospect IT Fears": "={{ $json.what_are_your_prospects_afraid_of_when_it_comes_to_their_it }}",
+            "Top Buying Considerations": "={{ $json.what_are_their_main_considerations_when_buying_time_quality_speed }}",
+            "Additional Target Market Insights": "={{ $json.other_things_you_d_say_about_your_target_market }}",
+            "Exceptional Complaint Resolution": "={{ $json.which_one_complaint_can_you_commit_to_solving_exceptionally_well }}",
+            "Memorable Takeaway for Clients": "={{ $json.what_s_the_one_thing_you_want_a_potential_client_to_remember_about_your_msp }}",
+            "Lesser Known MSP Fact": "={{ $json.what_s_something_most_people_don_t_know_about_your_msp_but_should }}",
+            "Compliance Requirements": "={{ $json.any_compliance_requirements_we_should_be_aware_of_e_g_gdpr_hipaa_pci_dss }}",
+            "Trust Building Factors": "={{ $json.trust_building_factor_years_in_business_number_of_clients_service_combined_experience_impressive_statistics }}",
+            "Proven IT Cost Reduction": "={{ $json.proven_results_in_cutting_it_expenses }}",
+            "Free Bonuses Offered": "={{ $json.free_bonus_es_including_value_in_cash }}",
+            "Risk Reversal - Contracts/Finance": "={{ $json.risk_reversal_contracts_and_finance }}",
+            "Standout Offers vs Other MSPs": "={{ $json.standout_offers_other_msps_lack_be_specific_mention_actual_offers_like_quarterly_security_assessments_unlimited_onsite_visits_etc }}",
+            "MSP Big Promise": "={{ $json.big_promise }}",
+            "Risk Reversal - Data Security/Response Time": "={{ $json.risk_reversal_data_security_response_time }}",
+            "Onboarding Ease": "={{ $json.ease_of_onboarding }}",
+            "Scarcity Element": "={{ $json.scarcity_element_our_temporary_special_not_compulsory }}",
+            "MSP Guarantees": "={{ $json.guarantees }}",
+            "MSP Founding History": "={{ $json.why_did_you_start_your_msp_history_of_your_company }}",
+            "Managed IT Services": "={{ $json.what_specific_industries_does_your_msp_caters_to }}",
+            "Professional Services": "={{ $json.what_services_do_you_offer_under_professional_services }}",
+            "IT Security Services": "={{ $json.what_services_do_you_offer_under_it_security }}",
+            "Infrastructure/Cloud Services": "={{ $json.what_services_do_you_offer_under_infrastructure_and_cloud }}",
+            "Main Service Categories (4)": "={{ $json.what_four_categories_do_you_classify_all_your_services_under }}",
+            "Core Company Values (4)": "={{ $json.what_4_values_best_represent_your_company_culture_and_mindset }}",
+            "Core Business Belief": "={{ $json.what_s_your_core_belief_about_how_you_do_business }}",
+            "Community Giveback": "={{ $json.does_your_msp_actively_give_back_to_the_community_in_any_way_if_so_please_share_some_details_about_it_since_when_have_you_supported_the_cause_and_why }}",
+            "Valuable Partnerships": "={{ $json.what_valuable_technology_business_partnerships_does_your_msp_have }}",
+            "Most Innovative Project": "={{ $json.what_s_the_most_innovative_solution_or_project_your_msp_has_worked_on }}",
+            "Best Way for Clients to Reach You": "={{ $json.what_s_the_best_way_a_client_would_be_able_to_reach_you }}",
+            "Case Studies & Success Stories": "={{ $json.do_you_have_case_studies_or_success_stories_showcasing_your_impact }}",
+            "Awards & Recognitions": "={{ $json.describe_any_awards_or_industry_recognitions_your_msp_has_received_over_the_years }}",
+            "Proprietary Solutions or Tools": "={{ $json.do_you_have_any_proprietary_solutions_or_tools_unique_to_your_msp }}",
+            "Support Hours": "={{ $json.what_hours_of_support_do_you_offer }}",
+            "Top Services/Specialties": "={{ $json.which_services_are_your_msp_s_top_specialties_e_g_cybersecurity_cloud_solutions_it_consulting }}",
+            "Approach to Customer Service": "={{ $json.how_would_you_describe_your_msp_s_approach_to_customer_service }}",
+            "Industries Catered To": "={{ $json.what_specific_industries_does_your_msp_caters_to }}",
+            "Size of Team (# of Staff)": "={{ $json.size_of_team_number_of_staff }}"
+          },
+          "matchingColumns": [
+            "Client Name"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Record ID",
+              "displayName": "Record ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Client Name",
+              "displayName": "Client Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Busness Address",
+              "displayName": "Busness Address",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Shipping Address",
+              "displayName": "Shipping Address",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Website",
+              "displayName": "Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Founded",
+              "displayName": "Date Founded",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Size of Team (# of Staff)",
+              "displayName": "Size of Team (# of Staff)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Impressive metric nr. 1",
+              "displayName": "Impressive metric nr. 1",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Impressive metric nr. 2",
+              "displayName": "Impressive metric nr. 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Impressive metric nr. 3",
+              "displayName": "Impressive metric nr. 3",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Impressive metric nr. 4",
+              "displayName": "Impressive metric nr. 4",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Most Profitable Industries (and Why)",
+              "displayName": "Most Profitable Industries (and Why)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MSP Archetype Identity",
+              "displayName": "MSP Archetype Identity",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Businesses in Local Area",
+              "displayName": "Businesses in Local Area",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Industries to Attract",
+              "displayName": "Target Industries to Attract",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Business Size (Users)",
+              "displayName": "Target Business Size (Users)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Key Local Regions for Website",
+              "displayName": "Key Local Regions for Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Top Services Clients Want",
+              "displayName": "Top Services Clients Want",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Client Praises vs Competitors",
+              "displayName": "Client Praises vs Competitors",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Main Reason to Switch MSPs",
+              "displayName": "Main Reason to Switch MSPs",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Prospect IT Fears",
+              "displayName": "Prospect IT Fears",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Top Buying Considerations",
+              "displayName": "Top Buying Considerations",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Additional Target Market Insights",
+              "displayName": "Additional Target Market Insights",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exceptional Complaint Resolution",
+              "displayName": "Exceptional Complaint Resolution",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Memorable Takeaway for Clients",
+              "displayName": "Memorable Takeaway for Clients",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Lesser Known MSP Fact",
+              "displayName": "Lesser Known MSP Fact",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Compliance Requirements",
+              "displayName": "Compliance Requirements",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Trust Building Factors",
+              "displayName": "Trust Building Factors",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Proven IT Cost Reduction",
+              "displayName": "Proven IT Cost Reduction",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Free Bonuses Offered",
+              "displayName": "Free Bonuses Offered",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Risk Reversal - Contracts/Finance",
+              "displayName": "Risk Reversal - Contracts/Finance",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Standout Offers vs Other MSPs",
+              "displayName": "Standout Offers vs Other MSPs",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MSP Big Promise",
+              "displayName": "MSP Big Promise",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Risk Reversal - Data Security/Response Time",
+              "displayName": "Risk Reversal - Data Security/Response Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Onboarding Ease",
+              "displayName": "Onboarding Ease",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Scarcity Element",
+              "displayName": "Scarcity Element",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MSP Guarantees",
+              "displayName": "MSP Guarantees",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MSP Founding History",
+              "displayName": "MSP Founding History",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Approach to Customer Service",
+              "displayName": "Approach to Customer Service",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Top Services/Specialties",
+              "displayName": "Top Services/Specialties",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Support Hours",
+              "displayName": "Support Hours",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Proprietary Solutions or Tools",
+              "displayName": "Proprietary Solutions or Tools",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Awards & Recognitions",
+              "displayName": "Awards & Recognitions",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Case Studies & Success Stories",
+              "displayName": "Case Studies & Success Stories",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Best Way for Clients to Reach You",
+              "displayName": "Best Way for Clients to Reach You",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Most Innovative Project",
+              "displayName": "Most Innovative Project",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Valuable Partnerships",
+              "displayName": "Valuable Partnerships",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Community Giveback",
+              "displayName": "Community Giveback",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Core Business Belief",
+              "displayName": "Core Business Belief",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Core Company Values (4)",
+              "displayName": "Core Company Values (4)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Main Service Categories (4)",
+              "displayName": "Main Service Categories (4)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Infrastructure/Cloud Services",
+              "displayName": "Infrastructure/Cloud Services",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "IT Security Services",
+              "displayName": "IT Security Services",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Professional Services",
+              "displayName": "Professional Services",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Managed IT Services",
+              "displayName": "Managed IT Services",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Industries Catered To",
+              "displayName": "Industries Catered To",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Main Page KWs",
+              "displayName": "Main Page KWs",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "All-in-One SEO",
+              "displayName": "All-in-One SEO",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "All-in-One SEO 2",
+              "displayName": "All-in-One SEO 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1776,
+        368
+      ],
+      "id": "3883b6fe-732e-484c-99bf-7ef1e1f3094d",
+      "name": "Create or update Client Data1",
+      "executeOnce": false,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "xV4y2iz2ZpNCM2TQ",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Create a Main Page KW1": [
+      {
+        "json": {
+          "id": "recyXYA3Hl8sxcV5O",
+          "createdTime": "2025-10-06T04:13:41.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "business it support",
+            "Type": "Long Tail",
+            "Search Volume": 1300,
+            "Difficulty": 36,
+            "Notes": "Green Highlights",
+            "Description": "Primary Keywords",
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recAj8UPmuISGUEwC",
+          "createdTime": "2025-10-06T04:13:42.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "outsourced it support",
+            "Type": "Brand",
+            "Search Volume": 1300,
+            "Difficulty": 28,
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recEqppB2qlQdSfFg",
+          "createdTime": "2025-10-06T04:13:43.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it solutions company",
+            "Type": "Long Tail",
+            "Search Volume": 1000,
+            "Difficulty": 38,
+            "Notes": "Note: In case of two primary keywords, include both keywords in green equally",
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recDn8aU9pPalyuTO",
+          "createdTime": "2025-10-06T04:13:44.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it solutions near me",
+            "Type": "Location",
+            "Search Volume": 320,
+            "Difficulty": 36,
+            "Intent": "Transactional",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recdjSb6yHPcR9SOc",
+          "createdTime": "2025-10-06T04:13:45.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it consulting firms",
+            "Type": "Long Tail",
+            "Search Volume": 2400,
+            "Difficulty": 36,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "rec3UDChhw5wr9jbj",
+          "createdTime": "2025-10-06T04:13:46.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it consulting companies",
+            "Type": "Long Tail",
+            "Search Volume": 1600,
+            "Difficulty": 38,
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recY9XROuBKIsqVxH",
+          "createdTime": "2025-10-06T04:13:48.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it consultant near me",
+            "Type": "Location",
+            "Search Volume": 880,
+            "Difficulty": 30,
+            "Intent": "Transactional",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recoc4ULPJHri2jbq",
+          "createdTime": "2025-10-06T04:13:49.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it support los angeles",
+            "Type": "Location",
+            "Search Volume": 170,
+            "Difficulty": 40,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recYbFpDyitPmi30K",
+          "createdTime": "2025-10-06T04:13:50.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it consulting la",
+            "Type": "Location",
+            "Search Volume": 50,
+            "Difficulty": 28,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recpqbzBrACh36Udt",
+          "createdTime": "2025-10-06T04:13:51.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "los angeles it consulting",
+            "Type": "Location",
+            "Search Volume": 70,
+            "Difficulty": 22,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "reczayrRRu2tNC256",
+          "createdTime": "2025-10-06T04:13:52.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it support services los angeles",
+            "Type": "Location",
+            "Search Volume": 50,
+            "Difficulty": 30,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "rec4vNOPLGKiJEWM4",
+          "createdTime": "2025-10-06T04:13:53.000Z",
+          "fields": {
+            "Page Name": "Homepage",
+            "Keyword": "it solutions los angeles",
+            "Type": "Location",
+            "Search Volume": 70,
+            "Difficulty": 30,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "rec5TxNoKpfiQGxrH",
+          "createdTime": "2025-10-06T04:13:54.000Z",
+          "fields": {
+            "Page Name": "Managed IT services",
+            "Keyword": "managed it services near me",
+            "Type": "Location",
+            "Search Volume": 2400,
+            "Difficulty": 10,
+            "Intent": "Transactional",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recueoyZ97uH02XaP",
+          "createdTime": "2025-10-06T04:13:55.000Z",
+          "fields": {
+            "Page Name": "Managed IT services",
+            "Keyword": "it managed services near me",
+            "Type": "Location",
+            "Search Volume": 880,
+            "Difficulty": 12,
+            "Intent": "Transactional",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recOAF1eplfhWlIVX",
+          "createdTime": "2025-10-06T04:13:56.000Z",
+          "fields": {
+            "Page Name": "Managed IT services",
+            "Keyword": "it management consulting",
+            "Type": "Long Tail",
+            "Search Volume": 590,
+            "Difficulty": 19,
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recMSVhKbMEpsEGTa",
+          "createdTime": "2025-10-06T04:13:57.000Z",
+          "fields": {
+            "Page Name": "Managed IT services",
+            "Keyword": "it management support",
+            "Type": "Long Tail",
+            "Search Volume": 590,
+            "Difficulty": 31,
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recChr6oQQMJdaNF8",
+          "createdTime": "2025-10-06T04:13:58.000Z",
+          "fields": {
+            "Page Name": "Managed IT services",
+            "Keyword": "managed it services los angeles",
+            "Type": "Location",
+            "Search Volume": 590,
+            "Difficulty": 32,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recvNspJ8ckUe9oCw",
+          "createdTime": "2025-10-06T04:13:59.000Z",
+          "fields": {
+            "Page Name": "Managed IT services",
+            "Keyword": "it managed services los angeles",
+            "Type": "Location",
+            "Search Volume": 140,
+            "Difficulty": 33,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recSCBoKFvCleCLzh",
+          "createdTime": "2025-10-06T04:14:00.000Z",
+          "fields": {
+            "Page Name": "Infrastructure & Cloud",
+            "Keyword": "it infrastructure services",
+            "Type": "Long Tail",
+            "Search Volume": 1000,
+            "Difficulty": 33,
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recjYxqD36UZclxO9",
+          "createdTime": "2025-10-06T04:14:01.000Z",
+          "fields": {
+            "Page Name": "Infrastructure & Cloud",
+            "Keyword": "it infrastructure consulting",
+            "Type": "Long Tail",
+            "Search Volume": 210,
+            "Difficulty": 25,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recXMJOTKg7NS8wOa",
+          "createdTime": "2025-10-06T04:14:02.000Z",
+          "fields": {
+            "Page Name": "Infrastructure & Cloud",
+            "Keyword": "it infrastructure support",
+            "Type": "Long Tail",
+            "Search Volume": 170,
+            "Difficulty": 24,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recLqGAGkIBNO1ARB",
+          "createdTime": "2025-10-06T04:14:03.000Z",
+          "fields": {
+            "Page Name": "Infrastructure & Cloud",
+            "Keyword": "managed cloud it services",
+            "Type": "Long Tail",
+            "Search Volume": 90,
+            "Difficulty": 28,
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recN1SIMvykRv3Ixi",
+          "createdTime": "2025-10-06T04:14:04.000Z",
+          "fields": {
+            "Page Name": "Infrastructure & Cloud",
+            "Keyword": "cloud business solutions",
+            "Type": "Long Tail",
+            "Search Volume": 260,
+            "Difficulty": 34,
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "reccgKV59Nc7W7s0W",
+          "createdTime": "2025-10-06T04:14:05.000Z",
+          "fields": {
+            "Page Name": "Infrastructure & Cloud",
+            "Keyword": "cloud services los angeles",
+            "Type": "Location",
+            "Search Volume": 30,
+            "Difficulty": 24,
+            "Intent": "Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recaaLzi7ZfP9b1iP",
+          "createdTime": "2025-10-06T04:14:06.000Z",
+          "fields": {
+            "Page Name": "Infrastructure & Cloud",
+            "Keyword": "managed it cloud services",
+            "Type": "Long Tail",
+            "Search Volume": 170,
+            "Difficulty": 33,
+            "Intent": "Informational/Commercial",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "receW5B29Pza9cCET",
+          "createdTime": "2025-10-06T04:14:07.000Z",
+          "fields": {
+            "Page Name": "Professional IT Services",
+            "Keyword": "it professional services",
+            "Type": "Short Tail",
+            "Search Volume": 720,
+            "Difficulty": 35,
+            "Intent": "commerical, informational",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recq1GmFp1kqokzCD",
+          "createdTime": "2025-10-06T04:14:08.000Z",
+          "fields": {
+            "Page Name": "Professional IT Services",
+            "Keyword": "professional it consulting services",
+            "Type": "Long Tail",
+            "Search Volume": 50,
+            "Difficulty": 43,
+            "Intent": "commerical, informational",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "receq8JVYay95feLL",
+          "createdTime": "2025-10-06T04:14:10.000Z",
+          "fields": {
+            "Page Name": "Professional IT Services",
+            "Keyword": "it professional service",
+            "Type": "Short Tail",
+            "Search Volume": 30,
+            "Difficulty": 17,
+            "Intent": "commerical, informational",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recy0FMC95Aikg7tE",
+          "createdTime": "2025-10-06T04:14:11.000Z",
+          "fields": {
+            "Page Name": "Professional IT Services",
+            "Keyword": "professional it support services",
+            "Type": "Long Tail",
+            "Search Volume": 30,
+            "Difficulty": 21,
+            "Intent": "commerical",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recNP5llhaNX1odmo",
+          "createdTime": "2025-10-06T04:14:12.000Z",
+          "fields": {
+            "Page Name": "Professional IT Services",
+            "Keyword": "it professional services companies",
+            "Type": "Long Tail",
+            "Search Volume": 20,
+            "Difficulty": 43,
+            "Intent": "commerical",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recUQ869hkaJlChdd",
+          "createdTime": "2025-10-06T04:14:13.000Z",
+          "fields": {
+            "Page Name": "Remote Support",
+            "Keyword": "remote it support services",
+            "Type": "Short Tail",
+            "Search Volume": 390,
+            "Difficulty": 23,
+            "Intent": "commerical",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recK94K7csL4LrdKU",
+          "createdTime": "2025-10-06T04:14:14.000Z",
+          "fields": {
+            "Page Name": "Remote Support",
+            "Keyword": "it support remote",
+            "Type": "Short Tail",
+            "Search Volume": 260,
+            "Difficulty": 38,
+            "Intent": "commerical",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recF1fpcTkXj5Ubhv",
+          "createdTime": "2025-10-06T04:14:15.000Z",
+          "fields": {
+            "Page Name": "Remote Support",
+            "Keyword": "remote it management services",
+            "Type": "Short Tail",
+            "Search Volume": 20,
+            "Difficulty": 17,
+            "Intent": "commerical, informational",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recXsxhqWC9Q05nf3",
+          "createdTime": "2025-10-06T04:14:16.000Z",
+          "fields": {
+            "Page Name": "Remote Support",
+            "Keyword": "remote it support los angeles",
+            "Type": "Location",
+            "Search Volume": 30,
+            "Difficulty": 15,
+            "Intent": "commerical",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recn0lNT20f56dzgW",
+          "createdTime": "2025-10-06T04:14:17.000Z",
+          "fields": {
+            "Page Name": "Industries",
+            "Keyword": "industry-specific it services",
+            "Type": "Short Tail",
+            "Search Volume": 30,
+            "Difficulty": 11,
+            "Intent": "Informational",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      },
+      {
+        "json": {
+          "id": "recmITZK4ucBS3ZEv",
+          "createdTime": "2025-10-06T04:14:18.000Z",
+          "fields": {
+            "Page Name": "Industries",
+            "Keyword": "industry specific it solutions & services",
+            "Type": "Short Tail",
+            "Search Volume": 20,
+            "Intent": "Informational",
+            "Client ID": [
+              "recnWQMAMThtG5rRx"
+            ],
+            "Client Name (from Client Name)": [
+              "Easy Peasy Solutions"
+            ]
+          }
+        }
+      }
+    ],
+    "webflow_payload": [
+      {
+        "json": {
+          "webflow_payload": {
+            "collection_id": "12345",
+            "fields": {
+              "name": "Sample Service Page",
+              "slug": "sample-service-page",
+              "rich-text": "<h1>Sample Content</h1><p>This is mock content.</p>",
+              "meta-title": "Sample Service | Easy Peasy Solutions",
+              "meta-description": "A sample service page for testing.",
+              "_archived": false,
+              "_draft": false
+            }
+          }
+        }
+      }
+    ],
+    "Merge1": [
+      {
+        "json": {
+          "name": "First item",
+          "code": 1
+        }
+      },
+      {
+        "json": {
+          "name": "Second item",
+          "code": 2
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Input Tab (Column B)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "webflow_payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "webflow_payload": {
+      "main": [
+        [
+          {
+            "node": "Send Webflow Payload (Mock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Service Images": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get Input Tab (Column B)1": {
+      "main": [
+        [
+          {
+            "node": "Standardize JSON Client Data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Mainpage Keyword1": {
+      "main": [
+        [
+          {
+            "node": "Standardize JSON Main Page KW1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Service keyword1": {
+      "main": [
+        [
+          {
+            "node": "Standardize JSON Service Page KW1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standardize JSON Main Page KW1": {
+      "main": [
+        [
+          {
+            "node": "Create a Main Page KW1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standardize JSON Service Page KW1": {
+      "main": [
+        [
+          {
+            "node": "Create a Service KW1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standardize JSON Client Data1": {
+      "main": [
+        [
+          {
+            "node": "Create or update Client Data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a Main Page KW1": {
+      "main": [
+        [
+          {
+            "node": "Get Service keyword1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Create a Service KW1": {
+      "main": [
+        [
+          {
+            "node": "Generate Service Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Generate Homepage Content'1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Call 'Generate Homepage Content'1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update Client Data1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Mainpage Keyword1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "581f2d28-cea6-439d-a875-0078da5b6e4e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c8f1d517890d3d7fddb17ab666c835e90249eef5ea4f5af48d6f09775300b4a3"
+  },
+  "id": "lbBHZzF8sckXhLzp",
+  "tags": []
+}
